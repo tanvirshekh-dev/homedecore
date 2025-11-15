@@ -1,14 +1,29 @@
 import React from "react";
 import { useParams } from "react-router";
 import useProducts from "../Hooks/useProducts";
+import { ToastContainer, toast } from "react-toastify";
 
 const ProductDetails = () => {
   const { id } = useParams();
-  const { products, loading, error } = useProducts();
+  const { products, loading } = useProducts();
   const product = products.find((e) => String(e.id) === id);
 
   if (loading) return <p>Loading..⏳⏳</p>;
-  const { image, name, category, price, material, description } = product;
+  const { image, name, category, price, material, description } = product || {};
+
+  const handleAddToWishlist = () => {
+    toast.success("Successfully added this item")
+    const existingList = JSON.parse(localStorage.getItem("wishlist"));
+    let updateList = [];
+    if (existingList) {
+      const isDuplicate = existingList.some((p) => p.id === product.id);
+      if (isDuplicate) return alert("Already added this item");
+      updateList = [...existingList, product];
+    } else {
+      updateList.push(product);
+    }
+    localStorage.setItem("wishlist", JSON.stringify(updateList));
+  };
 
   return (
     <div className="card bg-base-100 shadow-lg border">
@@ -29,9 +44,26 @@ const ProductDetails = () => {
           {material}
         </p>
         <div className="card-actions justify-end">
-          <button to={`/product/${id}`} className="btn btn-outline">
+          <button
+            onClick={handleAddToWishlist}
+            to={`/product/${id}`}
+            className="btn btn-outline"
+          >
             Add to Wishlist
           </button>
+
+          <ToastContainer
+            position="top-left"
+            autoClose={5000}
+            hideProgressBar={false}
+            newestOnTop={false}
+            closeOnClick={false}
+            rtl={false}
+            pauseOnFocusLoss
+            draggable
+            pauseOnHover
+            theme="light"
+          />
         </div>
       </div>
     </div>

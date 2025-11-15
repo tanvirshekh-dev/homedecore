@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 
+
 const ProductCard = ({ product }) => {
   const { id, image, name, category, price } = product;
 

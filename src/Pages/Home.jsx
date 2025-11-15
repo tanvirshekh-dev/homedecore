@@ -4,7 +4,7 @@ import ProductCard from "../Components/ProductCard";
 import useProducts from "../Hooks/useProducts";
 
 const Home = () => {
-    const {products, loading, error} = useProducts()
+    const {products} = useProducts()
   
   const featuredProducts = products.slice(0, 6)
 
