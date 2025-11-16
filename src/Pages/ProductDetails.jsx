@@ -1,7 +1,8 @@
 import React from "react";
 import { useParams } from "react-router";
 import useProducts from "../Hooks/useProducts";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
+import { updateList } from "../utils/localStorage";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -11,19 +12,19 @@ const ProductDetails = () => {
   if (loading) return <p>Loading..⏳⏳</p>;
   const { image, name, category, price, material, description } = product || {};
 
-  const handleAddToWishlist = () => {
-    toast.success("Successfully added this item")
-    const existingList = JSON.parse(localStorage.getItem("wishlist"));
-    let updateList = [];
-    if (existingList) {
-      const isDuplicate = existingList.some((p) => p.id === product.id);
-      if (isDuplicate) return alert("Already added this item");
-      updateList = [...existingList, product];
-    } else {
-      updateList.push(product);
-    }
-    localStorage.setItem("wishlist", JSON.stringify(updateList));
-  };
+  // const handleAddToWishlist = () => {
+  //   toast.success("Successfully added this item")
+  //   const existingList = JSON.parse(localStorage.getItem("wishlist"));
+  //   let updateList = [];
+  //   if (existingList) {
+  //     const isDuplicate = existingList.some((p) => p.id === product.id);
+  //     if (isDuplicate) return alert("Already added this item");
+  //     updateList = [...existingList, product];
+  //   } else {
+  //     updateList.push(product);
+  //   }
+  //   localStorage.setItem("wishlist", JSON.stringify(updateList));
+  // };
 
   return (
     <div className="card bg-base-100 shadow-lg border">
@@ -45,7 +46,7 @@ const ProductDetails = () => {
         </p>
         <div className="card-actions justify-end">
           <button
-            onClick={handleAddToWishlist}
+            onClick={()=> updateList(product)}
             to={`/product/${id}`}
             className="btn btn-outline"
           >

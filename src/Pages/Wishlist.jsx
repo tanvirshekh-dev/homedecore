@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Bar,
   BarChart,
@@ -10,17 +10,13 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import Products from "./Products";
+import { loadWishList, removeFromWishList } from "../utils/localStorage";
+
 
 const Wishlist = () => {
-  const [wishlist, setWishlist] = useState([]);
+  const [wishlist, setWishlist] = useState(() => loadWishList());
   const [sortOrder, setSortOrder] = useState("none");
-  useEffect(() => {
-    const saveList = JSON.parse(localStorage.getItem("wishlist"));
-    if (saveList) {
-      setWishlist(saveList);
-    }
-  }, []);
+  
 
   if (!wishlist.length) {
     return <p className="text-center my-40 text-4xl text-gray-400 font-semibold">No data available</p>
@@ -37,11 +33,9 @@ const Wishlist = () => {
   })();
 
   const handleRemove = (id) => {
-    const existingList = JSON.parse(localStorage.getItem("wishlist"));
-    let updateList = existingList.filter((p) => p.id !== id);
+    removeFromWishList(id)
     // to instant delete item update ui.
-    setWishlist(updateList);
-    localStorage.setItem("wishlist", JSON.stringify(updateList));
+    setWishlist(prev => prev.filter(p=> p.id !== id));
   };
 
   // generate chart data
